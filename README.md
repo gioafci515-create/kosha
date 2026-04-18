@@ -1,16 +1,75 @@
-# React + Vite
+# Kosha
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Quiet menswear storefront. React + Vite + Tailwind. Editorial inspired by Buck Mason.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Vite 8 + React 19 (JavaScript)
+- Tailwind CSS v3 with custom Kosha tokens (bone / cream / ink / clay / sand / olive / rust / mist)
+- React Router v7
+- Zustand (cart + wishlist) with `localStorage` persist
+- Framer Motion, lucide-react icons
+- Google Fonts — Cormorant Garamond (display), Inter (body)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 39-item mock catalog across 10 categories
+- Home: hero, category tiles, new arrivals rail, editorial split, lookbook, Kosha Standard, best sellers, newsletter
+- Collection page with filters (size, color, fit, price), sort, mobile filter drawer
+- PDP with gallery, sticky buy column, size grid, quantity stepper, accordion, related rail
+- Cart drawer, wishlist drawer, full-page search with live filter
+- Live cart + wishlist badges in navbar
+- Mega menu (desktop hover) and left-slide mobile menu
+- Cart and wishlist persist across refreshes
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install      # install
+npm run dev      # http://localhost:5173
+npm run build    # production build to dist/
+npm run preview  # serve dist/
+```
+
+## Deploy to Vercel
+
+The repo includes `vercel.json` with SPA rewrites so deep links (`/collection/tees`, `/product/heavyweight-tee`) resolve correctly.
+
+### Option A — GitHub + Vercel dashboard (recommended)
+
+1. Create an empty repo on GitHub (e.g. `kosha`). Do not initialize with a README.
+2. Link and push:
+
+   ```bash
+   git remote add origin https://github.com/<your-username>/kosha.git
+   git push -u origin main
+   ```
+
+3. Go to https://vercel.com/new → **Import** the GitHub repo.
+4. Vercel auto-detects Vite. Defaults are correct (build: `npm run build`, output: `dist`). Click **Deploy**.
+
+### Option B — Vercel CLI
+
+```bash
+npm i -g vercel
+vercel            # first-time, follow prompts
+vercel --prod     # promote to production
+```
+
+## Structure
+
+```
+src/
+  components/
+    cart/        CartDrawer
+    layout/      AnnouncementBar, Navbar, MegaMenu, MobileMenu, Footer, Layout
+    product/     ProductCard, ProductGrid, FilterPanel
+    search/      SearchDrawer
+    ui/          Drawer, QtyStepper
+    wishlist/    WishlistDrawer
+  data/          products.js  (mock catalog)
+  hooks/         useScrollLock
+  lib/           cn, formatCurrency
+  pages/         Home, Collection, PDP, About, Stores, Journal
+  store/         cartStore, wishlistStore, uiStore
+```
