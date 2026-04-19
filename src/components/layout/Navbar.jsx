@@ -3,7 +3,6 @@ import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { Heart, Menu, Search, ShoppingBag, User } from 'lucide-react';
 import MegaMenu from './MegaMenu.jsx';
-import MobileMenu from './MobileMenu.jsx';
 import { MEGA_MENU } from './megaMenuData.js';
 import { useUiStore } from '../../store/uiStore.js';
 import { useCartStore, selectCartCount } from '../../store/cartStore.js';
@@ -137,8 +136,6 @@ export default function Navbar() {
           <MegaMenu activeKey={megaMenu} onClose={closeMegaMenu} />
         )}
       </AnimatePresence>
-
-      <MobileMenu />
     </header>
   );
 }
