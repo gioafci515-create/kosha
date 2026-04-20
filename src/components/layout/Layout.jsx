@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import AnnouncementBar from './AnnouncementBar.jsx';
 import Navbar from './Navbar.jsx';
 import Footer from './Footer.jsx';
@@ -17,6 +18,7 @@ export default function Layout({ children }) {
       <CartDrawer />
       <SearchDrawer />
       <WishlistDrawer />
+      <Analytics />
     </div>
   );
 }
